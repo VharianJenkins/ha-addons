@@ -1,0 +1,16 @@
+name: NetFusion Connect
+version: "0.1.0"
+slug: netfusion_connect
+description: Fernzugriff auf Home Assistant über nf-connect.de – ohne Portfreigabe und ohne VPN
+url: https://net-fusion.eu
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+options:
+  kopplungscode: ""
+schema:
+  kopplungscode: str?
+  api_url: url?
