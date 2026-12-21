@@ -20,8 +20,10 @@ Home Assistant nimmt Aufrufe über einen Proxy nur an, wenn der Proxy freigegebe
 1. *Einstellungen → System → Netzwerk → HTTP-Server* (Settings → System → Network → HTTP server) öffnen.
 2. **X-Forwarded-For vertrauen** (Trust X-Forwarded-For) einschalten.
 3. Bei **Vertrauenswürdige Proxys** (Trusted proxies) `172.30.33.0/24` hinzufügen. Vorhandene Einträge stehen lassen.
-4. Speichern. Home Assistant startet neu.
-5. **Innerhalb von 5 Minuten** als Administrator anmelden und die neue Einstellung bestätigen.
+4. **Server-Port** (Server port) prüfen: Das Add-on braucht `8123`. Neue Installationen ab 2026.8 stehen auf `80`, dann auf `8123` ändern.
+   Im Heimnetz öffnen Sie Home Assistant danach mit `:8123` am Ende, z. B. `http://homeassistant.local:8123`. Passen Sie auch die Adresse in der App an.
+5. Speichern. Home Assistant startet neu.
+6. **Innerhalb von 5 Minuten** als Administrator anmelden und die neue Einstellung bestätigen.
    Sonst stellt Home Assistant den alten Stand wieder her.
 
 **Vor 2026.8:** in `configuration.yaml` eintragen und Home Assistant neu starten. `http:` darf nur einmal vorkommen.
@@ -72,7 +74,7 @@ Der Code gilt 14 Tage und nur einmal. Danach merkt sich das Add-on den Zugang, a
 ## Neues Gerät oder Zugang beenden
 
 - **Neues Gerät:** Bei NetFusion einen neuen Code anfordern und im Add-on eintragen. Der alte Zugang wird dabei ungültig.
-- **Pausieren:** Add-on stoppen. Ihr Home Assistant ist dann von außen nicht mehr über die Adresse erreichbar.
+- **Pausieren:** Add-on stoppen und **Beim Booten starten** sowie **Watchdog** ausschalten, sonst startet es wieder. Ihr Home Assistant ist dann von außen nicht mehr über die Adresse erreichbar.
 - **Beenden:** Add-on deinstallieren und den Proxy-Eintrag wieder entfernen.
 
 ## Häufige Fehler
@@ -81,7 +83,7 @@ Der Code gilt 14 Tage und nur einmal. Danach merkt sich das Add-on den Zugang, a
 | --- | --- |
 | `400: Bad Request` im Browser | Proxy ist nicht freigegeben (Schritt 1), oder die Bestätigung innerhalb von 5 Minuten fehlte |
 | `The page you requested was not found` (frp) | Das Add-on läuft nicht oder ist nicht verbunden. Protokoll ansehen |
-| `502 Bad Gateway` | Home Assistant startet gerade oder läuft nicht über `http` auf Port 8123 |
+| `502 Bad Gateway` | Home Assistant startet gerade oder läuft nicht über `http` auf Port 8123 (Schritt 1, Punkt 4) |
 | `Kopplungscode unbekannt oder abgelaufen` | Code prüfen oder bei NetFusion einen neuen anfordern |
 | `Unbekanntes Token` | Bei NetFusion einen neuen Code anfordern und eintragen |
 | `Zugang ist gesperrt` | Bei NetFusion melden |

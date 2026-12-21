@@ -23,8 +23,8 @@ Nicht enthalten sind Sprachassistenten (Alexa, Google), Datensicherungen und die
 
 - Home Assistant **OS** auf einem 64-Bit-Gerät (Raspberry Pi 4/5, Home Assistant Green, Mini-PC, virtuelle Maschine).
   Mit Home Assistant Container geht es nicht, dort gibt es keine Apps.
-- Home Assistant ist im Heimnetz über `http` auf Port **8123** erreichbar (Standard). Ein eigenes SSL-Zertifikat
-  in Home Assistant oder ein anderer Port wird derzeit nicht unterstützt.
+- Home Assistant läuft im Heimnetz über `http` auf Port **8123**. Neue Installationen ab Version 2026.8 nutzen Port 80,
+  dort muss der Port umgestellt werden (siehe Anleitung). Ein eigenes SSL-Zertifikat in Home Assistant wird derzeit nicht unterstützt.
 - Ein Kopplungscode (`NC-XXXX-XXXX`).
 
 ## Installation in Kürze
