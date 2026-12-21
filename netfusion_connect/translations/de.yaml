@@ -1,7 +1,7 @@
 configuration:
   kopplungscode:
     name: Kopplungscode
-    description: Der Code aus der Bestätigungs-E-Mail (NC-XXXX-XXXX). Wird nur einmal gebraucht.
+    description: Der Code von NetFusion (NC-XXXX-XXXX). Wird nur einmal gebraucht.
   api_url:
     name: API-Adresse
     description: Nur für Tests ändern.

@@ -29,7 +29,7 @@ if [ -n "${CODE}" ] && { [ ! -s "${STATE}" ] || [ "$(jq -r '.code // ""' "${STAT
     koppeln
 fi
 if [ ! -s "${STATE}" ]; then
-    bashio::exit.nok "Bitte den Kopplungscode aus der Bestätigungs-E-Mail in der Konfiguration eintragen."
+    bashio::exit.nok "Bitte den Kopplungscode von NetFusion in der Konfiguration eintragen."
 fi
 
 TOKEN="$(jq -r '.token' "${STATE}")"
@@ -40,11 +40,8 @@ URL="$(jq -r '.url' "${STATE}")"
 [[ "${SUB}" =~ ^[a-z0-9-]+$ ]] || bashio::exit.nok "Gespeicherter Zugang ist beschädigt – bitte neu koppeln."
 
 # Hinweis zum Proxy-Eintrag. Das Add-on liest die Konfiguration von Home Assistant bewusst nicht.
-bashio::log.info "Meldet Home Assistant 400 Bad Request, fehlt in configuration.yaml dieser Eintrag:"
-bashio::log.info "http:"
-bashio::log.info "  use_x_forwarded_for: true"
-bashio::log.info "  trusted_proxies:"
-bashio::log.info "    - 172.30.33.0/24"
+bashio::log.info "Meldet Home Assistant 400 Bad Request, fehlt die Freigabe für den Proxy 172.30.33.0/24:"
+bashio::log.info "ab 2026.8 unter Einstellungen > System > Netzwerk > HTTP-Server, vorher in configuration.yaml (siehe Dokumentation)."
 
 umask 077
 cat > /tmp/frpc.toml <<EOF
