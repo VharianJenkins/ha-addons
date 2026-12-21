@@ -29,7 +29,7 @@ if [ -n "${CODE}" ] && { [ ! -s "${STATE}" ] || [ "$(jq -r '.code // ""' "${STAT
     koppeln
 fi
 if [ ! -s "${STATE}" ]; then
-    bashio::exit.nok "Bitte den Kopplungscode aus der Bestätigungs-E-Mail in der Konfiguration eintragen."
+    bashio::exit.nok "Bitte den Kopplungscode von NetFusion in der Konfiguration eintragen."
 fi
 
 TOKEN="$(jq -r '.token' "${STATE}")"

@@ -32,7 +32,7 @@ Nicht enthalten sind Sprachassistenten (Alexa, Google), Datensicherungen und die
 Add-ons heißen in neueren Home-Assistant-Versionen „Apps“.
 
 1. Oben auf den Knopf klicken und das Hinzufügen des Repositorys bestätigen, dann **Installieren**.
-2. In Home Assistant den Proxy freigeben (einmalig, siehe Anleitung).
+2. In Home Assistant den Proxy freigeben, Zwei-Faktor-Anmeldung und IP-Sperre einschalten (einmalig, siehe Anleitung).
 3. Kopplungscode eintragen und das Add-on starten.
 4. Die Adresse aus dem Protokoll öffnen und anmelden.
 

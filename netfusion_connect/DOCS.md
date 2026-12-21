@@ -8,6 +8,9 @@ Je nach Version können die Menüs in Home Assistant etwas anders heißen. Die e
 
 ## Einrichtung
 
+Das Add-on ist noch nicht installiert? Der Installationsknopf steht in der
+[Beschreibung auf GitHub](https://github.com/VharianJenkins/ha-addons#installation-in-kürze).
+
 ### 1. Home Assistant vorbereiten (einmalig)
 
 Home Assistant nimmt Aufrufe über einen Proxy nur an, wenn der Proxy freigegeben ist.
@@ -30,27 +33,20 @@ http:
     - 172.30.33.0/24
 ```
 
-### 2. Koppeln
+### 2. Anmeldung absichern
 
-1. Im Add-on den Reiter **Konfiguration** öffnen, den Kopplungscode (`NC-XXXX-XXXX`) eintragen und speichern.
-2. Das Add-on im Reiter **Info** starten. Dort auch **Beim Booten starten** und **Watchdog** einschalten.
-3. Im Protokoll steht `Kopplung erfolgreich` und danach Ihre Adresse.
-
-Der Code gilt 14 Tage und nur einmal. Danach merkt sich das Add-on den Zugang, auch nach einem Neustart.
-
-### 3. Adresse verwenden
-
-- **Browser:** Ihre Adresse öffnen und wie gewohnt anmelden. Testen Sie es am Handy mit ausgeschaltetem WLAN.
-- **Home-Assistant-App:** In den Einstellungen der App beim Server die Adresse als externe URL eintragen.
-- **Home Assistant:** Unter *Einstellungen → System → Netzwerk* die Adresse als URL für den Zugriff aus dem Internet eintragen.
-
-## Sicherheit
-
-Ihre Anmeldeseite ist damit aus dem Internet erreichbar. Bitte einschalten, bevor Sie das Add-on starten:
+Mit dem Start des Add-ons ist Ihre Anmeldeseite aus dem Internet erreichbar. Schalten Sie deshalb vorher ein:
 
 - **Zwei-Faktor-Anmeldung** für alle Benutzer: *Profil → Sicherheit*.
-- **IP-Sperre nach Fehlversuchen**, z. B. nach 5: ab 2026.8 unter *Einstellungen → System → Netzwerk → HTTP-Server*
-  (Enable IP banning, Login attempts before ban). In älteren Versionen im `http:`-Block von oben ergänzen:
+- **IP-Sperre nach Fehlversuchen.** Ab 2026.8 unter *Einstellungen → System → Netzwerk → HTTP-Server*:
+  1. **IP-Sperre** (Enable IP banning) einschalten.
+  2. **Unbegrenzte Anmeldeversuche** (Unlimited login attempts) **ausschalten**. Sonst wird nie jemand gesperrt.
+  3. **Anmeldeversuche bis zur Sperre** (Login attempts before ban) auf `5` setzen.
+  4. Speichern und nach dem Neustart wieder innerhalb von 5 Minuten bestätigen.
+
+  Sie können das zusammen mit Schritt 1 einstellen, dann startet Home Assistant nur einmal neu.
+
+  Vor 2026.8 im `http:`-Block von oben ergänzen:
 
   ```yaml
     ip_ban_enabled: true
@@ -58,6 +54,20 @@ Ihre Anmeldeseite ist damit aus dem Internet erreichbar. Bitte einschalten, bevo
   ```
 
 Gesperrte Adressen stehen in `ip_bans.yaml`. Haben Sie sich selbst ausgesperrt, dort den Eintrag löschen und Home Assistant neu starten.
+
+### 3. Koppeln und starten
+
+1. Im Add-on den Reiter **Konfiguration** öffnen, den Kopplungscode (`NC-XXXX-XXXX`) eintragen und speichern.
+2. Das Add-on im Reiter **Info** starten. Dort auch **Beim Booten starten** und **Watchdog** einschalten.
+3. Im Protokoll steht `Kopplung erfolgreich` und danach Ihre Adresse.
+
+Der Code gilt 14 Tage und nur einmal. Danach merkt sich das Add-on den Zugang, auch nach einem Neustart.
+
+### 4. Adresse verwenden
+
+- **Browser:** Ihre Adresse öffnen und wie gewohnt anmelden. Testen Sie es am Handy mit ausgeschaltetem WLAN.
+- **Home-Assistant-App:** In den Einstellungen der App beim Server die Adresse als externe URL eintragen.
+- **Home Assistant:** Unter *Einstellungen → System → Netzwerk* die Adresse als URL für den Zugriff aus dem Internet eintragen.
 
 ## Neues Gerät oder Zugang beenden
 
@@ -73,6 +83,7 @@ Gesperrte Adressen stehen in `ip_bans.yaml`. Haben Sie sich selbst ausgesperrt, 
 | `The page you requested was not found` (frp) | Das Add-on läuft nicht oder ist nicht verbunden. Protokoll ansehen |
 | `502 Bad Gateway` | Home Assistant startet gerade oder läuft nicht über `http` auf Port 8123 |
 | `Kopplungscode unbekannt oder abgelaufen` | Code prüfen oder bei NetFusion einen neuen anfordern |
+| `Unbekanntes Token` | Bei NetFusion einen neuen Code anfordern und eintragen |
 | `Zugang ist gesperrt` | Bei NetFusion melden |
 | `Server nicht erreichbar` | Internetverbindung prüfen und das Add-on neu starten |
 
