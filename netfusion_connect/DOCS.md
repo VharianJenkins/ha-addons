@@ -23,7 +23,7 @@ Home Assistant nimmt Aufrufe über einen Proxy nur an, wenn der Proxy freigegebe
 4. **Server-Port** (Server port) prüfen: Das Add-on braucht `8123`. Neue Installationen ab 2026.8 stehen auf `80`, dann auf `8123` ändern.
    Im Heimnetz öffnen Sie Home Assistant danach mit `:8123` am Ende, z. B. `http://homeassistant.local:8123`. Passen Sie auch die Adresse in der App an.
 5. Speichern. Home Assistant startet neu.
-6. **Innerhalb von 5 Minuten** als Administrator anmelden und die neue Einstellung bestätigen.
+6. **Innerhalb von 5 Minuten** (nach einem Portwechsel unter der neuen Adresse mit `:8123`) als Administrator anmelden und die neue Einstellung bestätigen.
    Sonst stellt Home Assistant den alten Stand wieder her.
 
 **Vor 2026.8:** in `configuration.yaml` eintragen und Home Assistant neu starten. `http:` darf nur einmal vorkommen.
@@ -39,7 +39,7 @@ http:
 
 Mit dem Start des Add-ons ist Ihre Anmeldeseite aus dem Internet erreichbar. Schalten Sie deshalb vorher ein:
 
-- **Zwei-Faktor-Anmeldung** für alle Benutzer: *Profil → Sicherheit*.
+- **Zwei-Faktor-Anmeldung** für alle Benutzer: Jeder schaltet sie im eigenen Profil ein (*Profil → Sicherheit*).
 - **IP-Sperre nach Fehlversuchen.** Ab 2026.8 unter *Einstellungen → System → Netzwerk → HTTP-Server*:
   1. **IP-Sperre** (Enable IP banning) einschalten.
   2. **Unbegrenzte Anmeldeversuche** (Unlimited login attempts) **ausschalten**. Sonst wird nie jemand gesperrt.

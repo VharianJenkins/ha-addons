@@ -3,7 +3,7 @@
 Home Assistant von unterwegs erreichen, unter einer eigenen Adresse wie `https://mustermann.nf-connect.de`.
 Ohne Portfreigabe am Router, ohne VPN und ohne eigene Domain.
 
-[![App in Home Assistant öffnen](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=ec0935d2_netfusion_connect&repository_url=https%3A%2F%2Fgithub.com%2FVharianJenkins%2Fha-addons)
+[![App in Home Assistant öffnen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=ec0935d2_netfusion_connect&repository_url=https%3A%2F%2Fgithub.com%2FVharianJenkins%2Fha-addons)
 
 > **Stand Dezember 2026: Pilotbetrieb.** Zum Verbinden brauchen Sie einen Kopplungscode von
 > NetFusion Systems. Frei bestellen kann man den Zugang noch nicht. Fragen: info@net-fusion.eu
